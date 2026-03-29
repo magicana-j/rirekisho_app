@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>履歴書作成</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>履歴書</h1>
+  <span>厚生労働省推奨様式</span>
+</header>
+
+<div class="layout">
+  <div class="form-area">
+
+    <!-- 基本情報 -->
+    <div class="section">
+      <div class="section-title">基本情報</div>
+      <div class="section-body">
+        <div class="field-row">
+          <div class="field">
+            <label>作成日 <span class="req">*</span></label>
+            <input type="date" id="date" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>ふりがな <span class="req">*</span></label>
+            <input type="text" id="nameKana" placeholder="やまだ たろう">
+          </div>
+          <div class="field">
+            <label>氏名 <span class="req">*</span></label>
+            <input type="text" id="name" placeholder="山田　太郎">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>生年月日 <span class="req">*</span></label>
+            <input type="date" id="birthdate">
+          </div>
+          <div class="field">
+            <label>性別</label>
+            <select id="gender">
+              <option value="">記載しない</option>
+              <option value="男">男</option>
+              <option value="女">女</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 住所・連絡先 -->
+    <div class="section">
+      <div class="section-title">住所・連絡先</div>
+      <div class="section-body">
+        <div class="field-row">
+          <div class="field">
+            <label>郵便番号</label>
+            <input type="text" id="zip" placeholder="123-4567" maxlength="8">
+          </div>
+          <div class="field" style="grid-column: span 2;">
+            <label>ふりがな</label>
+            <input type="text" id="addressKana" placeholder="とうきょうと しんじゅくく">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field full">
+            <label>現住所 <span class="req">*</span></label>
+            <input type="text" id="address" placeholder="東京都新宿区〇〇町1-2-3　〇〇マンション101">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>電話番号</label>
+            <input type="tel" id="tel" placeholder="090-1234-5678">
+          </div>
+          <div class="field">
+            <label>メールアドレス</label>
+            <input type="email" id="email" placeholder="taro@example.com">
+          </div>
+        </div>
+        <div class="divider">— 連絡先が現住所と異なる場合 —</div>
+        <div class="field-row">
+          <div class="field">
+            <label>郵便番号（連絡先）</label>
+            <input type="text" id="zip2" placeholder="123-4567" maxlength="8">
+          </div>
+          <div class="field" style="grid-column: span 2;">
+            <label>ふりがな（連絡先）</label>
+            <input type="text" id="address2Kana" placeholder="">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field full">
+            <label>連絡先住所</label>
+            <input type="text" id="address2" placeholder="（実家住所など）">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>電話番号（連絡先）</label>
+            <input type="tel" id="tel2" placeholder="">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 学歴 -->
+    <div class="section">
+      <div class="section-title">学歴</div>
+      <div class="section-body">
+        <ul class="timeline-list" id="eduList"></ul>
+        <button class="btn-add" onclick="addEdu()">＋ 行を追加</button>
+      </div>
+    </div>
+
+    <!-- 職歴 -->
+    <div class="section">
+      <div class="section-title">職歴</div>
+      <div class="section-body">
+        <ul class="timeline-list" id="workList"></ul>
+        <button class="btn-add" onclick="addWork()">＋ 行を追加</button>
+      </div>
+    </div>
+
+    <!-- 免許・資格 -->
+    <div class="section">
+      <div class="section-title">免許・資格</div>
+      <div class="section-body">
+        <ul class="timeline-list" id="licenseList"></ul>
+        <button class="btn-add" onclick="addLicense()">＋ 行を追加</button>
+      </div>
+    </div>
+
+    <!-- 志望動機・自己PR -->
+    <div class="section">
+      <div class="section-title">志望の動機・特技・好きな学科等</div>
+      <div class="section-body">
+        <div class="field">
+          <textarea id="motivation" rows="5" placeholder="志望動機や自己PRを入力してください"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 通勤・扶養 -->
+    <div class="section">
+      <div class="section-title">通勤・扶養家族等</div>
+      <div class="section-body">
+        <div class="field-row">
+          <div class="field">
+            <label>通勤時間</label>
+            <input type="text" id="commute" placeholder="約　1時間30分">
+          </div>
+          <div class="field">
+            <label>扶養家族数（配偶者除く）</label>
+            <input type="text" id="dependents" placeholder="0">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>配偶者</label>
+            <select id="spouse">
+              <option value="">-</option>
+              <option value="有">有</option>
+              <option value="無">無</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>配偶者の扶養義務</label>
+            <select id="spouseObligation">
+              <option value="">-</option>
+              <option value="有">有</option>
+              <option value="無">無</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 本人希望 -->
+    <div class="section">
+      <div class="section-title">本人希望記入欄</div>
+      <div class="section-body">
+        <div class="field">
+          <textarea id="hope" rows="3" placeholder="職種・勤務地・給与・その他について希望があれば記入（特になければ「貴社規定に従います」）"></textarea>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /form-area -->
+
+  <!-- サイドバー -->
+  <div class="sidebar">
+    <div class="photo-box">
+      <div class="photo-title">証明写真</div>
+      <div class="photo-body">
+        <div class="photo-drop" id="photoDrop" onclick="document.getElementById('photoInput').click()">
+          <div class="photo-hint">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            クリックして<br>写真を選択<br><small>JPG / PNG</small>
+          </div>
+        </div>
+        <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp">
+        <div class="photo-spec">
+          推奨サイズ：縦4cm×横3cm<br>
+          撮影期間：3ヶ月以内<br>
+          上半身・正面・無帽
+        </div>
+      </div>
+    </div>
+
+    <div class="save-load-area">
+      <button class="sl-btn sl-save" onclick="saveData()">保存 (.json)</button>
+      <label class="sl-btn sl-load" for="loadInput">読み込み</label>
+      <input type="file" id="loadInput" accept=".json" style="display:none">
+    </div>
+    <div class="sl-note">写真はセーブ対象外・ロード時リセット</div>
+
+    <button class="generate-btn" id="genBtn" onclick="generatePDF()">
+      PDF を生成する
+    </button>
+    <div class="status-msg" id="statusMsg"></div>
+  </div>
+
+</div><!-- /layout -->
+
+<script>
+// ================================================================
+// 定数・ユーティリティ
+// ================================================================
+
+// 今日の日付をセット
+document.getElementById('date').value = new Date().toISOString().slice(0, 10);
+
+// ステータスメッセージ表示
+function setStatus(text, type /* 'ok' | 'err' | 'wait' */) {
+  const el = document.getElementById('statusMsg');
+  el.className = `status-msg ${type}`;
+  el.textContent = text;
+}
+
+// セレクト・インプットに値をセット（存在しない id は無視）
+function setVal(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.value = val ?? '';
+}
+
+// ================================================================
+// 証明写真
+// ================================================================
+let photoBase64 = null;
+const photoInput = document.getElementById('photoInput');
+const photoDrop  = document.getElementById('photoDrop');
+
+const PHOTO_HINT_HTML = `
+  <div class="photo-hint">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="3" y="3" width="18" height="18" rx="2"/>
+      <circle cx="8.5" cy="8.5" r="1.5"/>
+      <polyline points="21 15 16 10 5 21"/>
+    </svg>
+    クリックして<br>写真を選択<br><small>JPG / PNG</small>
+  </div>`;
+
+photoInput.addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    photoBase64 = ev.target.result;
+    photoDrop.innerHTML = `<img src="${photoBase64}" alt="証明写真">`;
+    photoDrop.classList.add('has-photo');
+  };
+  reader.readAsDataURL(file);
+});
+
+function resetPhoto() {
+  photoBase64 = null;
+  photoInput.value = '';
+  photoDrop.classList.remove('has-photo');
+  photoDrop.innerHTML = PHOTO_HINT_HTML;
+}
+
+// ================================================================
+// 年月プルダウン
+// ================================================================
+function buildYearOptions() {
+  const cur = new Date().getFullYear();
+  let opts = '<option value="">年</option>';
+  for (let y = cur + 1; y >= 1950; y--) {
+    opts += `<option value="${y}">${y}</option>`;
+  }
+  return opts;
+}
+function buildMonthOptions() {
+  let opts = '<option value="">月</option>';
+  for (let m = 1; m <= 12; m++) {
+    opts += `<option value="${m}">${m}</option>`;
+  }
+  return opts;
+}
+const YEAR_OPTS  = buildYearOptions();
+const MONTH_OPTS = buildMonthOptions();
+
+function ymSelectHTML() {
+  return `
+    <div class="ym-select">
+      <select class="sel-year"  data-ym="year">${YEAR_OPTS}</select>
+      <span class="ym-sep">年</span>
+      <select class="sel-month" data-ym="month">${MONTH_OPTS}</select>
+      <span class="ym-sep">月</span>
+    </div>`;
+}
+
+// ================================================================
+// 動的リスト（学歴・職歴・資格）
+// ================================================================
+function makeItem(listId, placeholder) {
+  const li = document.createElement('li');
+  li.className = 'timeline-item';
+  li.innerHTML = `
+    ${ymSelectHTML()}
+    <input type="text" placeholder="${placeholder}">
+    <button class="btn-remove" onclick="this.closest('li').remove()">×</button>
+  `;
+  document.getElementById(listId).appendChild(li);
+  return li;
+}
+
+function addEdu()     { makeItem('eduList',     '学校名・学部・学科　入学/卒業'); }
+function addWork()    { makeItem('workList',    '会社名・部署　入社/退社'); }
+function addLicense() { makeItem('licenseList', '免許・資格名'); }
+
+// 初期行
+addEdu(); addEdu();
+addWork();
+addLicense();
+
+// ================================================================
+// データ収集
+// ================================================================
+
+// リスト行から { year, month, text } の配列を取得（セーブ・PDF共通）
+function collectListRaw(listId) {
+  const items = [];
+  document.querySelectorAll(`#${listId} .timeline-item`).forEach(li => {
+    const y = li.querySelector('[data-ym="year"]')?.value  || '';
+    const m = li.querySelector('[data-ym="month"]')?.value || '';
+    const t = li.querySelector('input[type="text"]')?.value.trim() || '';
+    items.push({ year: y, month: m, text: t });
+  });
+  return items;
+}
+
+// PDF送信用：年月を「2020年4月」形式の文字列に整形
+function formatDateStr(year, month) {
+  if (year && month) return `${year}年${month}月`;
+  if (year)          return `${year}年`;
+  if (month)         return `${month}月`;
+  return '';
+}
+
+function collectListForPDF(listId) {
+  return collectListRaw(listId)
+    .filter(item => item.year || item.month || item.text)
+    .map(item => ({ date: formatDateStr(item.year, item.month), text: item.text }));
+}
+
+// フォーム全体を収集（写真除く）- セーブ用
+function collectFormData() {
+  return {
+    date:             document.getElementById('date').value,
+    name:             document.getElementById('name').value,
+    nameKana:         document.getElementById('nameKana').value,
+    birthdate:        document.getElementById('birthdate').value,
+    gender:           document.getElementById('gender').value,
+    zip:              document.getElementById('zip').value,
+    addressKana:      document.getElementById('addressKana').value,
+    address:          document.getElementById('address').value,
+    tel:              document.getElementById('tel').value,
+    email:            document.getElementById('email').value,
+    zip2:             document.getElementById('zip2').value,
+    address2Kana:     document.getElementById('address2Kana').value,
+    address2:         document.getElementById('address2').value,
+    tel2:             document.getElementById('tel2').value,
+    motivation:       document.getElementById('motivation').value,
+    commute:          document.getElementById('commute').value,
+    dependents:       document.getElementById('dependents').value,
+    spouse:           document.getElementById('spouse').value,
+    spouseObligation: document.getElementById('spouseObligation').value,
+    hope:             document.getElementById('hope').value,
+    education:        collectListRaw('eduList'),
+    work:             collectListRaw('workList'),
+    licenses:         collectListRaw('licenseList'),
+  };
+}
+
+// ================================================================
+// セーブ（JSONダウンロード）
+// ================================================================
+function saveData() {
+  const data = collectFormData();
+  const nameStr = (data.name || '無題').replace(/[\s　]/g, '_');
+  const today   = new Date().toISOString().slice(0, 10);
+  const json    = JSON.stringify(data, null, 2);
+  const blob    = new Blob([json], { type: 'application/json' });
+  const url     = URL.createObjectURL(blob);
+  const a       = document.createElement('a');
+  a.href        = url;
+  a.download    = `${nameStr}_履歴書_${today}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  setStatus('✓ データを保存しました', 'ok');
+}
+
+// ================================================================
+// ロード（JSONファイルを読んでフォームに展開）
+// ================================================================
+document.getElementById('loadInput').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  e.target.value = ''; // 同じファイルを再選択できるようリセット
+
+  if (!confirm('現在の入力内容を上書きします。\n写真もリセットされます。よろしいですか？')) return;
+
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      applyFormData(data);
+      setStatus('✓ データを読み込みました（写真はリセット済）', 'ok');
+    } catch {
+      setStatus('⚠ JSONの読み込みに失敗しました', 'err');
+    }
+  };
+  reader.readAsText(file);
+});
+
+// フォームへデータを適用
+function applyFormData(data) {
+  setVal('date',             data.date);
+  setVal('name',             data.name);
+  setVal('nameKana',         data.nameKana);
+  setVal('birthdate',        data.birthdate);
+  setVal('gender',           data.gender);
+  setVal('zip',              data.zip);
+  setVal('addressKana',      data.addressKana);
+  setVal('address',          data.address);
+  setVal('tel',              data.tel);
+  setVal('email',            data.email);
+  setVal('zip2',             data.zip2);
+  setVal('address2Kana',     data.address2Kana);
+  setVal('address2',         data.address2);
+  setVal('tel2',             data.tel2);
+  setVal('motivation',       data.motivation);
+  setVal('commute',          data.commute);
+  setVal('dependents',       data.dependents);
+  setVal('spouse',           data.spouse);
+  setVal('spouseObligation', data.spouseObligation);
+  setVal('hope',             data.hope);
+
+  restoreList('eduList',     data.education ?? [], '学校名・学部・学科　入学/卒業');
+  restoreList('workList',    data.work      ?? [], '会社名・部署　入社/退社');
+  restoreList('licenseList', data.licenses  ?? [], '免許・資格名');
+
+  resetPhoto();
+}
+
+// リストを復元
+function restoreList(listId, items, placeholder) {
+  const ul = document.getElementById(listId);
+  ul.innerHTML = '';
+  const rows = items.length > 0 ? items : [{ year: '', month: '', text: '' }];
+  rows.forEach(item => {
+    const li = makeItem(listId, placeholder);
+    li.querySelector('[data-ym="year"]').value  = item.year  ?? '';
+    li.querySelector('[data-ym="month"]').value = item.month ?? '';
+    li.querySelector('input[type="text"]').value = item.text ?? '';
+  });
+}
+
+// ================================================================
+// PDF生成
+// ================================================================
+async function generatePDF() {
+  const btn = document.getElementById('genBtn');
+  btn.disabled = true;
+  setStatus('生成中…', 'wait');
+
+  const payload = {
+    ...collectFormData(),
+    // リストはPDF用フォーマット（"2020年4月" 形式）に変換して上書き
+    education: collectListForPDF('eduList'),
+    work:      collectListForPDF('workList'),
+    licenses:  collectListForPDF('licenseList'),
+    photo:     photoBase64,
+  };
+
+  try {
+    const res = await fetch('/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.error || 'サーバーエラー');
+    }
+    const blob = await res.blob();
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href     = url;
+    a.download = '履歴書.pdf';
+    a.click();
+    URL.revokeObjectURL(url);
+    setStatus('✓ PDFを保存しました', 'ok');
+  } catch (e) {
+    setStatus('⚠ ' + e.message, 'err');
+  } finally {
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
